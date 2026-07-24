@@ -1,0 +1,21 @@
+{
+  "lastUpdated": "2026-06-30",
+  "season": "2026 Satış Dönemi",
+  "available": true,
+  "stock": [
+    {
+      "id": "disi",
+      "label": "Dişi Damızlık",
+      "sublabel": "6 Aylık Damızlık",
+      "count": 45,
+      "notes": "Verimli ırk · Yazılımla kayıt altında · Sağlık belgeli"
+    },
+    {
+      "id": "koc",
+      "label": "Damızlık Koç",
+      "sublabel": "6 Aylık Damızlık",
+      "count": 12,
+      "notes": "Verimli ırk · Yazılımla kayıt altında · Sağlık belgeli"
+    }
+  ]
+}

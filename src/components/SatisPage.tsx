@@ -75,7 +75,7 @@ function StockCard({ item, delay }: { item: StockItem; delay: number }) {
       <div className="relative z-10 flex divide-x divide-white/[0.07]">
         {/* Stock */}
         <div className="flex-1 px-6 py-7 text-center">
-          <p className="text-[10px] text-zinc-700 tracking-[0.14em] uppercase mb-3">Mevcut Stok</p>
+          <p className="text-[10px] text-zinc-400 tracking-[0.14em] uppercase mb-3">Mevcut Stok</p>
           <div className="text-[56px] sm:text-[68px] font-semibold text-[#16a34a] tracking-[-0.04em] tabular-nums leading-none mb-1">
             {count === 0 && item.count === 0
               ? <span className="text-zinc-600 text-[38px]">—</span>
@@ -86,7 +86,7 @@ function StockCard({ item, delay }: { item: StockItem; delay: number }) {
 
         {/* Price */}
         <div className="flex-1 px-6 py-7 text-center">
-          <p className="text-[10px] text-zinc-700 tracking-[0.14em] uppercase mb-3">2026 Yılı Adet Fiyatı</p>
+          <p className="text-[10px] text-zinc-400 tracking-[0.14em] uppercase mb-3">2026 Yılı Adet Fiyatı</p>
           <div className="text-[40px] sm:text-[50px] font-semibold text-white tracking-[-0.03em] leading-none mb-1">
             {price}&nbsp;<span className="text-brand text-[20px]">₺</span>
           </div>
@@ -94,21 +94,6 @@ function StockCard({ item, delay }: { item: StockItem; delay: number }) {
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="relative z-10 px-7 pb-6 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-[11px] text-zinc-700 tracking-[0.06em]">{item.notes}</p>
-        {item.count === 0 ? (
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-800/60 border border-white/[0.07]">
-            <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
-            <span className="text-[10px] text-zinc-500 tracking-[0.1em] uppercase">Stok Tükendi</span>
-          </div>
-        ) : (
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/8 border border-brand/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-            <span className="text-[10px] text-brand tracking-[0.1em] uppercase font-medium">Satışa Hazır</span>
-          </div>
-        )}
-      </div>
     </motion.div>
   );
 }
@@ -275,7 +260,7 @@ export default function SatisPage() {
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.04] tracking-[-0.03em] text-white">
                 Şu An
                 <br />
-                <span className="text-zinc-500 font-medium">Satışta</span>
+                <span className="text-zinc-400 font-medium">Satışta</span>
               </h2>
               {data && !data.available && (
                 <div className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800/50 border border-white/[0.07]">
@@ -314,7 +299,7 @@ export default function SatisPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={viewportOnce}
-                className="text-center text-[12px] text-zinc-700 mt-6 tracking-[0.06em]"
+                className="text-center text-[12px] text-zinc-500 mt-6 tracking-[0.06em]"
               >
                 Son güncelleme: {formatDate(data.lastUpdated)}
               </motion.p>
@@ -343,9 +328,9 @@ export default function SatisPage() {
               <h2 className="text-5xl sm:text-6xl font-semibold leading-[1.04] tracking-[-0.03em] text-white mb-7">
                 Hemen
                 <br />
-                <span className="text-zinc-500 font-medium">Haberleşelim.</span>
+                <span className="text-zinc-400 font-medium">Haberleşelim.</span>
               </h2>
-              <p className="text-[16px] text-zinc-500 leading-[1.8] mb-12 max-w-lg mx-auto">
+              <p className="text-[16px] text-zinc-300 leading-[1.8] mb-12 max-w-lg mx-auto">
                 Stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
               </p>
 

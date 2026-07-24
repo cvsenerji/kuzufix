@@ -51,7 +51,7 @@ export default function Footer() {
                 className="h-8 w-auto transition-opacity duration-300 group-hover:opacity-60"
               />
             </Link>
-            <p className="text-[13px] text-zinc-500 leading-[1.8] max-w-[240px]">
+            <p className="text-[13px] text-zinc-400 leading-[1.8] max-w-[240px]">
               Güven, planlı üretimle başlar.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[13px] text-zinc-500 hover:text-zinc-200 transition-colors duration-300"
+                    className="text-[13px] text-zinc-400 hover:text-white transition-colors duration-300"
                   >
                     {link.label}
                   </a>
@@ -81,8 +81,8 @@ export default function Footer() {
               İletişim
             </h4>
             <ul className="flex flex-col gap-2.5">
-              <li className="text-[13px] text-zinc-500">info@kuzufix.com</li>
-              <li className="text-[13px] text-zinc-500">Türkiye</li>
+              <li className="text-[13px] text-zinc-400">info@kuzufix.com</li>
+              <li className="text-[13px] text-zinc-400">Türkiye</li>
               <li className="mt-5">
                 <a
                   href="#iletisim"
@@ -100,10 +100,10 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[12px] text-zinc-600">
+          <p className="text-[12px] text-zinc-500">
             © {new Date().getFullYear()} KUZUFIX. Tüm hakları saklıdır.
           </p>
-          <p className="text-[12px] text-zinc-600">
+          <p className="text-[12px] text-zinc-500">
             Kapalı üretim sistemi · Bilimsel sürü yönetimi · Belgelenebilir süreçler
           </p>
         </div>

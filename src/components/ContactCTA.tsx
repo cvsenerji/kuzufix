@@ -35,9 +35,9 @@ export default function ContactCTA() {
           <h2 className="text-5xl sm:text-6xl font-semibold leading-[1.04] tracking-[-0.03em] text-white mb-7">
             Hemen
             <br />
-            <span className="text-zinc-500 font-medium">Haberleşelim.</span>
+            <span className="text-zinc-400 font-medium">Haberleşelim.</span>
           </h2>
-          <p className="text-[16px] text-zinc-500 leading-[1.8] mb-12 max-w-lg mx-auto">
+          <p className="text-[16px] text-zinc-300 leading-[1.8] mb-12 max-w-lg mx-auto">
             Stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
           </p>
 

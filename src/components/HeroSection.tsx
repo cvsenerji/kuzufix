@@ -96,7 +96,7 @@ export default function HeroSection() {
 
           {/* Body */}
           <motion.p {...heroReveal(0.24)}
-            className="text-[17px] md:text-[18px] text-zinc-400 leading-[1.75] mb-12 max-w-[500px]"
+            className="text-[17px] md:text-[18px] text-zinc-300 leading-[1.75] mb-12 max-w-[500px]"
           >
             Verimli ırk, planlı üretim sistemi ve kendi geliştirdiğimiz yazılımla
             kayıt altına alınan belgelenebilir süreçlerle modern koyunculuğu

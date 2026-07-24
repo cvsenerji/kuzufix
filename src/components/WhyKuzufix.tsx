@@ -83,7 +83,7 @@ export default function WhyKuzufix() {
             <span className="text-zinc-500 font-medium">Şans Gerekmez.</span>
           </h2>
           <p className="text-[16px] text-zinc-400 mt-6 max-w-lg mx-auto leading-[1.8]">
-            Yüksek ikizlik oranı kaza eseri değildir; planlı koşulma, doğru altyapı
+            Yüksek ikizlik oranı kaza eseri değildir; planlı üretim, doğru altyapı
             ve disiplinli veri takibinin doğal sonucudur.
           </p>
         </motion.div>

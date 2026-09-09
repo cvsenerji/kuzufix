@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import Image from "next/image";
 import { fadeUp, viewportOnce } from "@/lib/animations";
 
@@ -38,41 +38,24 @@ export default function ContactCTA() {
             <span className="text-zinc-400 font-medium">Haberleşelim.</span>
           </h2>
           <p className="text-[16px] text-zinc-300 leading-[1.8] mb-12 max-w-lg mx-auto">
-            Stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
+            Güncel stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
           </p>
 
           <div className="flex flex-col items-center gap-3 mb-8">
             <a
-              href="tel:+90"
+              href="https://wa.me/905304865898"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group w-full max-w-sm flex items-center gap-4 glass rounded-2xl px-6 py-4 hover:border-brand/20 hover:bg-white/[0.04] transition-all duration-300"
             >
               <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0 group-hover:bg-brand/15 transition-colors duration-300">
-                <Phone
+                <MessageCircle
                   size={15}
                   className="text-brand/75 group-hover:text-brand transition-colors duration-300"
                 />
               </div>
               <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors duration-300">
-                +90 — Bize Ulaşın
-              </span>
-              <ArrowRight
-                size={14}
-                className="text-zinc-600 group-hover:text-brand ml-auto transition-all duration-300 group-hover:translate-x-0.5"
-              />
-            </a>
-
-            <a
-              href="mailto:info@kuzufix.com"
-              className="group w-full max-w-sm flex items-center gap-4 glass rounded-2xl px-6 py-4 hover:border-brand/20 hover:bg-white/[0.04] transition-all duration-300"
-            >
-              <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0 group-hover:bg-brand/15 transition-colors duration-300">
-                <Mail
-                  size={15}
-                  className="text-brand/75 group-hover:text-brand transition-colors duration-300"
-                />
-              </div>
-              <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors duration-300">
-                info@kuzufix.com
+                Sadece WhatsApp — 0530 486 58 98
               </span>
               <ArrowRight
                 size={14}
@@ -84,7 +67,7 @@ export default function ContactCTA() {
               <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0">
                 <MapPin size={15} className="text-brand/75" />
               </div>
-              <span className="text-[15px] text-zinc-500">Tesis — Türkiye</span>
+              <span className="text-[15px] text-zinc-500">Ankara Gölbaşı Hacımuratlı Mahallesi</span>
             </div>
           </div>
         </motion.div>

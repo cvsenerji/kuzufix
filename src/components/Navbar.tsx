@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -72,6 +72,15 @@ export default function Navbar() {
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-3">
           <a
+            href="https://wa.me/905304865898"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl glass border border-white/10 text-[13px] font-semibold text-zinc-300 tracking-[0.02em] hover:text-white hover:border-brand/30 transition-all duration-300"
+          >
+            <MessageCircle size={15} className="text-brand" />
+            0530 486 58 98
+          </a>
+          <a
             href="https://portal.kuzufix.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -133,11 +142,24 @@ export default function Navbar() {
                 </motion.a>
               ))}
               <motion.a
+                href="https://wa.me/905304865898"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.06, duration: 0.3 }}
+                className="mt-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl glass border border-white/10 text-[13px] font-semibold text-zinc-300"
+                onClick={() => setMenuOpen(false)}
+              >
+                <MessageCircle size={15} className="text-brand" />
+                0530 486 58 98
+              </motion.a>
+              <motion.a
                 href="/satis"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: navLinks.length * 0.06 + 0.05, duration: 0.3 }}
-                className="mt-1 px-5 py-3.5 rounded-xl bg-brand text-[13px] font-semibold text-white text-center"
+                className="px-5 py-3.5 rounded-xl bg-brand text-[13px] font-semibold text-white text-center"
                 onClick={() => setMenuOpen(false)}
               >
                 Damızlık Satışları

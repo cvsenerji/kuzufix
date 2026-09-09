@@ -1,125 +1,13 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, ChevronDown, Phone, Mail, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, ChevronDown, MessageCircle, MapPin } from "lucide-react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { heroReveal, fadeUp, viewportOnce, easeOut } from "@/lib/animations";
 
-type StockItem = {
-  id: string;
-  label: string;
-  sublabel: string;
-  count: number;
-  notes: string;
-};
-
-type SalesData = {
-  lastUpdated: string;
-  season: string;
-  available: boolean;
-  stock: StockItem[];
-};
-
-function useCounter(target: number, duration: number, start: boolean) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!start) return;
-    const t0 = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min((now - t0) / (duration * 1000), 1);
-      const eased = 1 - Math.pow(1 - p, 4);
-      setCount(Math.floor(eased * target));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, [start, target, duration]);
-  return count;
-}
-
-const priceMap: Record<string, string> = {
-  disi: "30.000",
-  koc:  "35.000",
-};
-
-function StockCard({ item, delay }: { item: StockItem; delay: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const count = useCounter(item.count, 2.2, inView);
-  const price = priceMap[item.id] ?? "—";
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={viewportOnce}
-      transition={{ delay, duration: 0.95, ease: easeOut }}
-      className="relative glass rounded-3xl overflow-hidden group hover:border-brand/20 transition-all duration-500"
-    >
-      <div
-        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(249,115,22,0.06) 0%, transparent 70%)" }}
-      />
-
-      {/* Header */}
-      <div className="relative z-10 px-7 pt-7 pb-5 border-b border-white/[0.07] text-center">
-        <h3 className="text-[13px] font-semibold text-zinc-400 tracking-[0.12em] uppercase">
-          {item.label}
-        </h3>
-      </div>
-
-      {/* Stock + Price */}
-      <div className="relative z-10 flex divide-x divide-white/[0.07]">
-        {/* Stock */}
-        <div className="flex-1 px-6 py-7 text-center">
-          <p className="text-[10px] text-zinc-400 tracking-[0.14em] uppercase mb-3">Mevcut Stok</p>
-          <div className="text-[56px] sm:text-[68px] font-semibold text-[#16a34a] tracking-[-0.04em] tabular-nums leading-none mb-1">
-            {count === 0 && item.count === 0
-              ? <span className="text-zinc-600 text-[38px]">—</span>
-              : count}
-          </div>
-          <p className="text-[11px] text-[#16a34a] tracking-[0.12em] uppercase font-medium">Baş</p>
-        </div>
-
-        {/* Price */}
-        <div className="flex-1 px-6 py-7 text-center">
-          <p className="text-[10px] text-zinc-400 tracking-[0.14em] uppercase mb-3">2026 Yılı Adet Fiyatı</p>
-          <div className="text-[40px] sm:text-[50px] font-semibold text-white tracking-[-0.03em] leading-none mb-1">
-            {price}&nbsp;<span className="text-brand text-[20px]">₺</span>
-          </div>
-          <p className="text-[11px] text-zinc-600 tracking-[0.06em]">KDV Dahil</p>
-        </div>
-      </div>
-
-    </motion.div>
-  );
-}
-
 export default function SatisPage() {
-  const [data, setData] = useState<SalesData | null>(null);
-
-  useEffect(() => {
-    fetch("/sales.json?" + Date.now())
-      .then((r) => r.json())
-      .then(setData)
-      .catch(console.error);
-  }, []);
-
-  const formatDate = (iso: string) => {
-    try {
-      return new Date(iso).toLocaleDateString("tr-TR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-    } catch {
-      return iso;
-    }
-  };
-
   return (
     <>
       <Navbar />
@@ -180,7 +68,7 @@ export default function SatisPage() {
               <motion.div {...heroReveal(0)} className="mb-10">
                 <span className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass border border-brand/22 text-brand text-[11px] font-medium tracking-[0.16em] uppercase">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
-                  {data?.season ?? "Satış Dönemi"}
+                  Satış Dönemi
                 </span>
               </motion.div>
 
@@ -201,16 +89,15 @@ export default function SatisPage() {
               >
                 Yüksek ikizlik oranıyla öne çıkan verimli ırk, sağlık kontrolü
                 tamamlanmış ve kendi yazılımımızla kayıt altındaki damızlık hayvanlar.
-                Stok bilgileri anlık güncellenmektedir.
               </motion.p>
 
               {/* CTA */}
               <motion.div {...heroReveal(0.36)}>
                 <a
-                  href="#stok"
+                  href="#iletisim"
                   className="btn-primary group inline-flex items-center justify-center gap-2 px-7 py-[14px] rounded-xl bg-brand text-white font-semibold text-[15px]"
                 >
-                  Güncel Stoğu Gör
+                  Bize Ulaşın
                   <ArrowRight
                     size={16}
                     className="transition-transform duration-300 group-hover:translate-x-1"
@@ -236,80 +123,11 @@ export default function SatisPage() {
           </motion.div>
         </section>
 
-        {/* ── Stock Counters + Prices ── */}
-        <section
-          id="stok"
-          className="relative py-16 md:py-20 bg-[#100c06] border-t border-white/[0.055] overflow-hidden"
-        >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse at 50% 50%, rgba(249,115,22,0.05) 0%, transparent 60%)",
-            }}
-          />
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-              className="text-center mb-10 md:mb-12"
-            >
-              <p className="label mb-4">Güncel Stok</p>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                Şu An
-                <br />
-                <span className="text-zinc-400 font-medium">Satışta</span>
-              </h2>
-              {data && !data.available && (
-                <div className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-800/50 border border-white/[0.07]">
-                  <span className="w-2 h-2 rounded-full bg-zinc-500" />
-                  <span className="text-[12px] text-zinc-500 tracking-[0.1em] uppercase">
-                    Satış dönemi şu an kapalı
-                  </span>
-                </div>
-              )}
-            </motion.div>
-
-            {data ? (
-              <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-                {data.stock.map((item, i) => (
-                  <StockCard key={item.id} item={item} delay={i * 0.15} />
-                ))}
-              </div>
-            ) : (
-              <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-                {[0, 1].map((i) => (
-                  <div
-                    key={i}
-                    className="glass rounded-3xl p-8 text-center animate-pulse"
-                  >
-                    <div className="h-4 bg-white/5 rounded-full w-24 mx-auto mb-6" />
-                    <div className="h-16 bg-white/5 rounded-xl w-32 mx-auto mb-4" />
-                    <div className="h-3 bg-white/5 rounded-full w-16 mx-auto" />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {data && (
-              <motion.p
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportOnce}
-                className="text-center text-[12px] text-zinc-500 mt-6 tracking-[0.06em]"
-              >
-                Son güncelleme: {formatDate(data.lastUpdated)}
-              </motion.p>
-            )}
-
-          </div>
-        </section>
-
         {/* ── Contact CTA ── */}
-        <section className="relative py-14 md:py-20 bg-[#150e07] border-t border-white/[0.055] overflow-hidden">
+        <section
+          id="iletisim"
+          className="relative py-14 md:py-20 bg-[#150e07] border-t border-white/[0.055] overflow-hidden"
+        >
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -331,29 +149,20 @@ export default function SatisPage() {
                 <span className="text-zinc-400 font-medium">Haberleşelim.</span>
               </h2>
               <p className="text-[16px] text-zinc-300 leading-[1.8] mb-12 max-w-lg mx-auto">
-                Stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
+                Güncel stok, fiyatlandırma veya teslimat hakkında doğrudan iletişime geçin.
               </p>
 
               <div className="flex flex-col items-center gap-3 mb-8">
                 <a
-                  href="tel:+90"
+                  href="https://wa.me/905304865898"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group w-full max-w-sm flex items-center gap-4 glass rounded-2xl px-6 py-4 hover:border-brand/20 hover:bg-white/[0.04] transition-all duration-300"
                 >
                   <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0 group-hover:bg-brand/15 transition-colors duration-300">
-                    <Phone size={15} className="text-brand/75 group-hover:text-brand transition-colors duration-300" />
+                    <MessageCircle size={15} className="text-brand/75 group-hover:text-brand transition-colors duration-300" />
                   </div>
-                  <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors duration-300">+90 — Bize Ulaşın</span>
-                  <ArrowRight size={14} className="text-zinc-600 group-hover:text-brand ml-auto transition-all duration-300 group-hover:translate-x-0.5" />
-                </a>
-
-                <a
-                  href="mailto:info@kuzufix.com"
-                  className="group w-full max-w-sm flex items-center gap-4 glass rounded-2xl px-6 py-4 hover:border-brand/20 hover:bg-white/[0.04] transition-all duration-300"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0 group-hover:bg-brand/15 transition-colors duration-300">
-                    <Mail size={15} className="text-brand/75 group-hover:text-brand transition-colors duration-300" />
-                  </div>
-                  <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors duration-300">info@kuzufix.com</span>
+                  <span className="text-[15px] text-zinc-300 group-hover:text-white transition-colors duration-300">Sadece WhatsApp — 0530 486 58 98</span>
                   <ArrowRight size={14} className="text-zinc-600 group-hover:text-brand ml-auto transition-all duration-300 group-hover:translate-x-0.5" />
                 </a>
 
@@ -361,7 +170,7 @@ export default function SatisPage() {
                   <div className="w-10 h-10 rounded-xl bg-brand/8 flex items-center justify-center shrink-0">
                     <MapPin size={15} className="text-brand/75" />
                   </div>
-                  <span className="text-[15px] text-zinc-500">Tesis — Türkiye</span>
+                  <span className="text-[15px] text-zinc-500">Ankara Gölbaşı Hacımuratlı Mahallesi</span>
                 </div>
               </div>
             </motion.div>

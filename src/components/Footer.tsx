@@ -81,8 +81,8 @@ export default function Footer() {
               İletişim
             </h4>
             <ul className="flex flex-col gap-2.5">
-              <li className="text-[13px] text-zinc-400">info@kuzufix.com</li>
-              <li className="text-[13px] text-zinc-400">Türkiye</li>
+              <li className="text-[13px] text-zinc-400">Sadece WhatsApp — 0530 486 58 98</li>
+              <li className="text-[13px] text-zinc-400">Ankara Gölbaşı Hacımuratlı Mahallesi</li>
               <li className="mt-5">
                 <a
                   href="#iletisim"
